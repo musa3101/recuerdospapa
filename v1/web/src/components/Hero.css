@@ -1,0 +1,244 @@
+.hero-container {
+  position: relative;
+  width: 100%;
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end; /* Align content at the bottom to give full priority to photos/faces */
+  align-items: center;
+  text-align: center;
+  padding: calc(var(--sat) + var(--space-md)) var(--space-md) calc(var(--sab) + var(--space-xl));
+  overflow: hidden;
+}
+
+/* Slideshow Container */
+.hero-slideshow-container {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  z-index: 1;
+}
+
+.hero-slide {
+  position: absolute;
+  inset: 0;
+  background-size: cover;
+  background-position: center 25%; /* Keeps faces centered in top-middle area */
+  transform-origin: center 25%;
+  opacity: 0;
+  transition: opacity 1.4s cubic-bezier(0.4, 0, 0.2, 1);
+  will-change: transform, opacity;
+}
+
+.hero-slide.active {
+  opacity: 1;
+}
+
+/* Gentle, Slow & Atmospheric Ken Burns Drift */
+@keyframes kenBurnsSlowZoomIn {
+  0% {
+    transform: scale(1);
+  }
+  100% {
+    transform: scale(1.06);
+  }
+}
+
+@keyframes kenBurnsSlowZoomOut {
+  0% {
+    transform: scale(1.06);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+.hero-slide.zoom-in.active {
+  animation: kenBurnsSlowZoomIn 7s cubic-bezier(0.25, 1, 0.5, 1) forwards;
+}
+
+.hero-slide.zoom-out.active {
+  animation: kenBurnsSlowZoomOut 7s cubic-bezier(0.25, 1, 0.5, 1) forwards;
+}
+
+/* Gradient Overlay: Transparent on faces (0% - 40%), deep gradient at bottom (60% - 100%) */
+.hero-gradient-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(17, 15, 13, 0.1) 0%,
+    rgba(17, 15, 13, 0.05) 30%,
+    rgba(17, 15, 13, 0.45) 60%,
+    rgba(17, 15, 13, 0.9) 82%,
+    var(--bg-primary) 100%
+  );
+  z-index: 2;
+}
+
+.hero-vignette {
+  position: absolute;
+  inset: 0;
+  box-shadow: inset 0 0 100px rgba(0, 0, 0, 0.6);
+  z-index: 2;
+}
+
+/* Hero Content Positioned at Bottom */
+.hero-bottom-content {
+  position: relative;
+  z-index: 3;
+  max-width: var(--max-width-content);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 0 var(--space-sm);
+  margin-top: auto;
+}
+
+/* Luxury Editorial Typography for "Para papá y mamá" (compact for hero video) */
+.hero-title {
+  font-family: var(--font-display);
+  font-size: clamp(2.15rem, 8.2vw, 3.85rem);
+  font-weight: 600;
+  color: var(--text-primary);
+  line-height: 1.05;
+  margin-bottom: 0.45rem;
+  text-shadow: 0 4px 28px rgba(0, 0, 0, 0.95), 0 0 40px rgba(0, 0, 0, 0.65);
+  letter-spacing: -0.025em;
+}
+
+/* Luxury Subtitle Typography */
+.hero-subtitle {
+  font-family: var(--font-serif);
+  font-size: clamp(0.95rem, 3.5vw, 1.18rem);
+  font-style: italic;
+  font-weight: 400;
+  color: var(--accent-gold-light);
+  max-width: 390px;
+  margin-bottom: var(--space-md);
+  line-height: 1.48;
+  text-shadow: 0 2px 14px rgba(0, 0, 0, 0.9);
+  opacity: 0.95;
+}
+
+/* Button wrapper placed further down with generous margin */
+.hero-cta-wrapper {
+  margin-top: 0.25rem;
+}
+
+@property --bd-angle {
+  syntax: "<angle>";
+  initial-value: 0deg;
+  inherits: false;
+}
+
+/* Bangladesh Flag Neon Green & Crimson Conic Border Button */
+.uiverse-conic-btn {
+  --border-radius: 9999px;
+  --border-width: 2.5px;
+  appearance: none;
+  position: relative;
+  padding: 0.85em 2.5em;
+  border: 0;
+  background-color: rgba(14, 18, 16, 0.88);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  font-family: var(--font-sans);
+  font-size: 0.84rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  color: #ffffff;
+  z-index: 2;
+  cursor: pointer;
+  border-radius: var(--border-radius);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow:
+    0 10px 28px rgba(0, 0, 0, 0.7),
+    -8px 0 24px rgba(0, 212, 138, 0.32),
+    8px 0 24px rgba(244, 42, 65, 0.34);
+  transition: transform var(--transition-fast), box-shadow var(--transition-fast);
+  box-sizing: border-box;
+}
+
+.uiverse-conic-btn::after {
+  --m-i: linear-gradient(#000, #000);
+  --m-o: content-box, padding-box;
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  padding: var(--border-width);
+  border-radius: var(--border-radius);
+  background-image: conic-gradient(
+    from var(--bd-angle),
+    #006a4e 0deg,
+    #00e092 85deg,
+    #006a4e 150deg,
+    #f42a41 215deg,
+    #ff4b61 270deg,
+    #b81529 315deg,
+    #006a4e 360deg
+  );
+  -webkit-mask-image: var(--m-i), var(--m-i);
+  mask-image: var(--m-i), var(--m-i);
+  -webkit-mask-origin: var(--m-o);
+  mask-origin: var(--m-o);
+  -webkit-mask-clip: var(--m-o);
+  mask-clip: var(--m-o);
+  mask-composite: exclude;
+  -webkit-mask-composite: destination-out;
+  animation: rotate-bd-neon 4s linear infinite;
+  box-sizing: border-box;
+}
+
+.uiverse-conic-btn:hover {
+  transform: translateY(-2px) scale(1.02);
+  box-shadow:
+    0 12px 32px rgba(0, 0, 0, 0.8),
+    -10px 0 28px rgba(0, 224, 146, 0.48),
+    10px 0 28px rgba(244, 42, 65, 0.5);
+}
+
+.uiverse-conic-btn:hover::after {
+  animation-duration: 2.2s;
+}
+
+@keyframes rotate-bd-neon {
+  from {
+    --bd-angle: 0deg;
+  }
+  to {
+    --bd-angle: 360deg;
+  }
+}
+
+.uiverse-conic-btn:active {
+  --border-width: 4.5px;
+  transform: scale(0.97);
+}
+
+.uiverse-btn-text {
+  position: relative;
+  z-index: 3;
+}
+
+.uiverse-btn-icon {
+  position: relative;
+  z-index: 3;
+  animation: subtleFloat 2s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-slide {
+    animation: none !important;
+    transition: opacity 0.5s ease !important;
+  }
+  .uiverse-conic-btn::after {
+    animation: none !important;
+  }
+}
