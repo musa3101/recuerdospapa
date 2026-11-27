@@ -6,3 +6,11 @@ dist/
 
 # Raw assets folder (large original video & image files)
 raw_assets/
+
+# Entorno y Secretos (CRÍTICO)
+.env
+.env*.local
+.env.development
+.env.production
+.env.test
+

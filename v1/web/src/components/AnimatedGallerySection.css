@@ -1,0 +1,446 @@
+/* ==========================================================================
+   ANIMATED GALLERY SECTION (21st.dev Scroll-Driven 3D Gallery + Full View + Flag Lightbox)
+   ========================================================================== */
+
+.ag-section {
+  position: relative;
+  width: 100%;
+  background: radial-gradient(ellipse at 50% 0%, #1c1712 0%, var(--bg-primary) 70%);
+  padding-top: clamp(3rem, 9vw, 4.75rem);
+  padding-bottom: clamp(2.25rem, 6vw, 3.75rem);
+  overflow-x: clip;
+}
+
+.ag-ambient-glow {
+  position: absolute;
+  top: 2rem;
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(92vw, 560px);
+  height: 260px;
+  background: radial-gradient(circle, rgba(212, 175, 55, 0.14) 0%, rgba(0, 106, 78, 0.06) 48%, transparent 74%);
+  filter: blur(48px);
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* Clean Editorial Header */
+.ag-stagger-header,
+.ag-header {
+  position: relative;
+  z-index: 20;
+  max-width: var(--max-width-content);
+  margin: 0 auto 1.25rem;
+  padding: 0 clamp(1.15rem, 4vw, 1.75rem);
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.ag-main-title {
+  font-family: var(--font-display);
+  font-size: clamp(2.35rem, 8.4vw, 3.6rem);
+  font-weight: 600;
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+  color: var(--text-primary);
+  margin-bottom: 0.35rem;
+}
+
+.ag-parents-names {
+  font-family: var(--font-serif);
+  font-size: clamp(1.4rem, 5.2vw, 2.05rem);
+  font-weight: 500;
+  font-style: italic;
+  color: var(--accent-gold);
+  letter-spacing: 0.015em;
+  margin-bottom: 0.75rem;
+  text-shadow: 0 2px 16px rgba(212, 175, 55, 0.25);
+}
+
+html[lang='bn'] .ag-parents-names {
+  font-style: normal;
+}
+
+.ag-subtitle {
+  margin-bottom: 0.25rem;
+}
+
+/* Scroll-driven 3D stage */
+.ag-scroll-track {
+  position: relative;
+  width: 100%;
+  max-width: 980px;
+  margin: 0 auto;
+  padding: 0 0.65rem;
+}
+
+.ag-preview-track {
+  min-height: 245vh;
+}
+
+.ag-sticky-viewport {
+  position: sticky;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100svh;
+  height: 100dvh;
+  min-height: 30rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.ag-grid-stage {
+  position: relative;
+  display: grid;
+  width: 100%;
+  height: 100%;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.45rem;
+  border-radius: 16px;
+  padding: 0.5rem 0;
+}
+
+.ag-column {
+  position: relative;
+  display: flex;
+  width: 100%;
+  flex-direction: column;
+  gap: 0.45rem;
+  will-change: transform;
+}
+
+.ag-col-side {
+  margin-top: 0;
+}
+
+.ag-col-center {
+  margin-top: -10%;
+}
+
+.ag-col-center-full {
+  margin-top: -10%;
+}
+
+.ag-photo-card {
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 1px solid rgba(212, 175, 55, 0.2);
+  border-radius: 10px;
+  overflow: hidden;
+  background: var(--bg-card);
+  aspect-ratio: 3 / 4;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.45);
+  transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.25s ease;
+}
+
+.ag-photo-card:hover {
+  border-color: rgba(212, 175, 55, 0.65);
+}
+
+.ag-photo-card img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Bottom CTA ("Ver todas las fotos") */
+.ag-bottom-cta {
+  display: flex;
+  justify-content: center;
+  margin-top: 1.75rem;
+  padding: 0 1.25rem;
+}
+
+.ag-hero-style-btn {
+  text-transform: uppercase;
+}
+
+.ag-back-btn-inner {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+}
+
+.ag-fullview-rest {
+  width: 100%;
+  max-width: 980px;
+  margin: 0 auto;
+  padding: 0 0.65rem;
+}
+
+.ag-fullview-rest-grid {
+  height: auto;
+  padding-top: 0;
+}
+
+@media (min-width: 640px) {
+  .ag-fullview-rest {
+    padding: 0 1.5rem;
+  }
+}
+
+/* ==========================================================================
+   FULL COLLECTION WINDOW (109 PHOTOS IN SAME 3D 3-COLUMN LAYOUT)
+   ========================================================================== */
+
+.ag-fullview-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 9990;
+  background: radial-gradient(ellipse at 50% 0%, #1c1712 0%, var(--bg-primary) 75%);
+  overflow-y: auto;
+  overflow-x: clip;
+  -webkit-overflow-scrolling: touch;
+  padding: max(2rem, env(safe-area-inset-top)) 0 max(3rem, env(safe-area-inset-bottom));
+}
+
+.ag-fullview-header {
+  position: relative;
+  z-index: 20;
+  text-align: center;
+  padding: 0.75rem 1.25rem 2.25rem;
+  margin-bottom: 0.5rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.ag-fullview-title {
+  font-family: var(--font-display);
+  font-size: clamp(2.1rem, 7.5vw, 3rem);
+  font-weight: 600;
+  line-height: 1.08;
+  letter-spacing: -0.025em;
+  color: var(--text-primary);
+  margin-bottom: 0.35rem;
+}
+
+.ag-fullview-parents {
+  margin-bottom: 0.65rem;
+  font-size: clamp(1.25rem, 4.6vw, 1.65rem);
+}
+
+.ag-fullview-subtitle {
+  font-size: 0.92rem;
+  color: var(--text-secondary);
+  max-width: 340px;
+  line-height: 1.55;
+  margin-bottom: 1.25rem;
+}
+
+.ag-fullview-divider {
+  width: 64px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--accent-gold), transparent);
+  opacity: 0.7;
+}
+
+.ag-fullview-track {
+  min-height: auto;
+}
+
+.ag-fullview-grid {
+  height: auto;
+  overflow: visible;
+  padding-bottom: 2rem;
+}
+
+.ag-fullview-footer {
+  display: flex;
+  justify-content: center;
+  padding: 2.5rem 1.25rem 2rem;
+}
+
+/* ==========================================================================
+   FULLSCREEN LIGHTBOX (CENTERED ON MOBILE + BANGLADESH FLAG ICON COLORS)
+   ========================================================================== */
+
+.photo-modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(10, 8, 6, 0.96);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: max(3.25rem, env(safe-area-inset-top)) 0.75rem max(1.5rem, env(safe-area-inset-bottom));
+}
+
+.photo-modal-stage {
+  width: 100%;
+  max-width: min(86vw, 760px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1.15rem;
+}
+
+.photo-modal-frame {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  max-height: 68dvh;
+}
+
+.photo-modal-img {
+  max-width: 100%;
+  max-height: 68dvh;
+  width: auto;
+  height: auto;
+  border-radius: 10px;
+  object-fit: contain;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.75);
+  transition: opacity 0.22s ease;
+}
+
+.photo-modal-img.loading {
+  opacity: 0.35;
+}
+
+.photo-modal-img.loaded {
+  opacity: 1;
+}
+
+.photo-modal-spinner {
+  position: absolute;
+  width: 34px;
+  height: 34px;
+  border: 3px solid rgba(0, 143, 102, 0.25);
+  border-top-color: #008f66;
+  border-radius: 50%;
+  animation: agSpin 0.8s linear infinite;
+}
+
+@keyframes agSpin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Clean Bottom Caption (No pill, no border, no duplicate #) */
+.photo-modal-caption-clean {
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.2rem;
+}
+
+.photo-modal-caption-title {
+  font-family: var(--font-serif);
+  font-size: clamp(1.15rem, 4.4vw, 1.45rem);
+  font-weight: 500;
+  color: var(--text-primary);
+  letter-spacing: 0.01em;
+  line-height: 1.2;
+}
+
+.photo-modal-caption-count {
+  font-family: var(--font-sans);
+  font-size: 0.86rem;
+  font-weight: 500;
+  color: var(--text-secondary);
+  letter-spacing: 0.08em;
+}
+
+/* Pure Icon Controls without circles (Bangladesh Flag Colors) */
+.ag-flag-close-btn {
+  position: fixed;
+  top: max(0.85rem, env(safe-area-inset-top));
+  right: 0.85rem;
+  z-index: 10001;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: none;
+  background: transparent;
+  color: #f42a41; /* Pure Bangladesh Flag Red */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.75));
+  transition: transform 0.18s ease, opacity 0.18s ease;
+}
+
+.ag-flag-close-btn:hover {
+  transform: scale(1.1);
+}
+
+.ag-flag-nav-btn {
+  position: fixed;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 10001;
+  width: 44px;
+  height: 56px;
+  padding: 0;
+  border: none;
+  background: transparent;
+  color: #008f66; /* Bangladesh Flag Green tuned for dark backdrop */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  filter: drop-shadow(0 2px 8px rgba(0, 0, 0, 0.85));
+  transition: transform 0.18s ease, color 0.18s ease;
+}
+
+.ag-flag-nav-btn:hover {
+  color: #00b37e;
+  transform: translateY(-50%) scale(1.1);
+}
+
+.ag-nav-prev {
+  left: 0.25rem;
+}
+
+.ag-nav-next {
+  right: 0.25rem;
+}
+
+/* Desktop / Tablet refinements */
+@media (min-width: 640px) {
+  .ag-preview-track {
+    min-height: 235vh;
+  }
+
+  .ag-scroll-track {
+    padding: 0 1.5rem;
+  }
+
+  .ag-grid-stage {
+    gap: 0.85rem;
+  }
+
+  .ag-column {
+    gap: 0.85rem;
+  }
+
+  .ag-col-center {
+    margin-top: -32%;
+  }
+
+  .ag-photo-card {
+    aspect-ratio: 4 / 3;
+    border-radius: 14px;
+  }
+
+  .ag-nav-prev {
+    left: 1.25rem;
+  }
+
+  .ag-nav-next {
+    right: 1.25rem;
+  }
+}

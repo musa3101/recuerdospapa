@@ -1,0 +1,6 @@
+FOTOS Y VÍDEOS OPTIMIZADOS PARA PRODUCCIÓN
+============================================
+
+- Estas copias en formato WebP (thumbs/ a 480px y full/ a 1600px) y los vídeos MP4 (+faststart)
+  son los archivos que utiliza la web en producción (v1/web/public/assets/fotos-optimizadas/).
+- Los archivos originales sin modificar siguen intactos en: v1/galeria/assets/

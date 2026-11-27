@@ -1,30 +1,23 @@
-# Roadmap del Proyecto: Web de Recuerdos "Para papá"
+# Roadmap del Proyecto — Recuerdos Papá y Mamá
 
-## ✅ Tareas Completadas
-- [x] **Auto-despliegue CI/CD automático**: Flujo con GitHub Actions y Cloudflare Git que compila y despliega en Cloudflare Pages en cada `git push` a `main`.
-- [x] **Blindaje Móvil (iOS/Android)**: `ErrorBoundary`, rutas absolutas (`base: '/'`), `target: 'es2020'` y compatibilidad GPU en Safari.
-- [x] **Solución a caché de iPhone / Safari**: Inclusión de directivas `_headers` para entrega inmediata de `index.html` actualizado.
-- [x] **Limpieza de Cloudflare**: Eliminado el Worker sobrante y centralizado todo en Cloudflare Pages.
-- [x] **Optimización integral de 109 fotos**: Miniaturas automáticas a 480px, ahorro del 92% de RAM y carga en alta resolución bajo demanda.
-- [x] **Carrusel 3D Cinemático**: Capas 3D con `preserve-3d`, ordenación matemática de `z-index`, sombras doradas y soporte táctil fluido.
-- [x] **Cuadrícula 109 Fotos SPA**: Modal sin recargas con historial nativo de Safari (`pushState` / `popstate`) y bloqueo de scroll de fondo.
-- [x] **Hero emocional y Botón Galería**: Tipografía editorial fluida, carrusel de fondo y botón "GALERÍA" con scroll suave.
-- [x] **Fondos cálidos y dinámicos**: Transición de tonos espresso, carbón y sepia con halos dorados entre secciones.
-- [x] **Vídeo Full HD 1080×1920**: Controles accesibles, skip $\pm 10\text{ s}$ y doble toque táctil.
-- [x] **Sobre vintage fotorrealista**: Sello de cera, solapas 3D y dedicatoria desplegable.
-- [x] **Cierre emotivo limpio**: Fotografía familiar 100% visible sin recuadros opacos y dedicatoria al pie.
-- [x] **Selector de idiomas flotante**: Banderas reales (🇪🇸, 🇬🇧, 🇧🇩) y menú compacto tipo glassmorphism.
-- [x] **Localización completa (`i18nstack`)**: Traducciones culturales y adaptativas en Español, Inglés y Bengalí.
-- [x] **Full Responsive (iPhone y Android)**: Unidades `100dvh`, `clamp()`, `env(safe-area-inset)` y rendimiento a 60/120 fps.
-- [x] **Despliegue oficial en Cloudflare Pages**: `https://abdulhanif.pages.dev`.
+## Estado Actual
+- **Fase:** Listo para producción (V1 pulida con diseño editorial, galería 21st.dev y carta de pergamino).
+- **Entorno local:** `v1/web` en rama `dev` compilando en 1.16s con 0 errores.
 
 ---
 
-## ⏳ Tareas en Progreso
-- [ ] Validación final por la familia en dispositivos móviles reales (iOS y Android).
+## Hitos Completados
+- [x] Análisis y catalogación cronológica de 115 fotos y 3 vídeos familiares.
+- [x] Generación de catálogo WebP optimizado (`thumbs/` 480px y `full/` 1600px).
+- [x] Adaptación completa a ambos padres (*"Para papá y mamá"* / *"For Dad & Mom"* / *"বাবা ও মায়ের জন্য"*).
+- [x] Tipografía consolidada de alta gama con soporte nativo para bengalí (`Cormorant Garamond` + `Noto Serif Bengali`).
+- [x] Integración de galería animada de 21st.dev con scroll 3D.
+- [x] Visor de 109 fotos a pantalla completa con memoria de posición y botón bandera de Bangladesh.
+- [x] Carta interactiva con sobre vintage, solapas, sello de cera roja y firma jerárquica de los 4 hijos (3 hijas y Musa).
+- [x] Eliminación total de iconos y artificios de IA.
 
 ---
 
-## 🚀 Próximas Mejoras Opcionales
-1. **Dominio Personalizado**: Asignar un dominio propio (.com / .es) en Cloudflare si se requiere en el futuro.
-2. **Cloudflare R2**: Bucket de almacenamiento si se incorporan más vídeos pesados.
+## Próximos Pasos (Futuro)
+- [ ] Incorporación de selector multitoma para los vídeos optimizados restantes en `VideoSection`.
+- [ ] Pruebas finales en dispositivos reales una vez desplegado en Cloudflare Pages.

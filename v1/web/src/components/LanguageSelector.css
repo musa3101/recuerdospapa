@@ -1,0 +1,121 @@
+.lang-dropdown-wrapper {
+  position: fixed;
+  top: calc(var(--sat) + 0.85rem);
+  right: calc(var(--sar) + 0.85rem);
+  z-index: 1500;
+  user-select: none;
+}
+
+/* Compact, Discreet Glass Trigger */
+.lang-trigger-btn {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.32rem;
+  background: rgba(16, 14, 12, 0.56);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  color: rgba(248, 245, 238, 0.9);
+  border: 1px solid rgba(248, 245, 238, 0.14);
+  padding: 0.3rem 0.56rem;
+  border-radius: 10px;
+  font-family: var(--font-sans);
+  font-size: 0.74rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.32);
+  transition: background-color 180ms ease-out, border-color 180ms ease-out, transform 140ms ease-out;
+  cursor: pointer;
+}
+
+.lang-trigger-btn:hover,
+.lang-trigger-btn.is-open {
+  background: rgba(20, 17, 14, 0.84);
+  border-color: rgba(212, 175, 55, 0.38);
+}
+
+.lang-trigger-btn:active {
+  transform: scale(0.95);
+}
+
+.lang-flag-emoji {
+  font-size: 0.9rem;
+  line-height: 1;
+}
+
+.lang-current-code {
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  color: var(--text-primary);
+}
+
+.lang-chevron {
+  color: rgba(248, 245, 238, 0.55);
+  transition: transform 180ms cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+.lang-chevron.rotated {
+  transform: rotate(180deg);
+  color: var(--accent-gold-light);
+}
+
+/* Discreet Pill-Free Dropdown Menu */
+.lang-dropdown-menu {
+  position: absolute;
+  top: calc(100% + 6px);
+  right: 0;
+  width: 132px;
+  background: rgba(18, 15, 12, 0.9);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid rgba(248, 245, 238, 0.12);
+  border-radius: 12px;
+  padding: 0.28rem;
+  list-style: none;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.65);
+  transform-origin: top right;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.lang-dropdown-item {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.42rem 0.55rem;
+  border-radius: 8px;
+  color: rgba(248, 245, 238, 0.68);
+  font-size: 0.8rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 150ms ease-out, color 150ms ease-out;
+}
+
+.lang-dropdown-item:hover {
+  background: rgba(248, 245, 238, 0.06);
+  color: var(--text-primary);
+}
+
+.lang-dropdown-item.selected {
+  color: var(--text-primary);
+  font-weight: 600;
+}
+
+.lang-item-flag {
+  font-size: 0.92rem;
+  line-height: 1;
+}
+
+.lang-item-name {
+  flex: 1;
+}
+
+.lang-active-dot {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background-color: var(--accent-gold);
+  flex-shrink: 0;
+}

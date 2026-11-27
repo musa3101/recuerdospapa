@@ -1,0 +1,291 @@
+import { TranslationSchema, Language } from './types';
+
+export const translations: Record<Language, TranslationSchema> = {
+  es: {
+    hero: {
+      badge: 'UN REGALO DESDE EL CORAZÓN',
+      title: 'Para papá y mamá',
+      subtitle: 'Un pequeño homenaje a todo lo que sois y al hogar que construisteis para nosotros.',
+      cta: 'GALERÍA',
+      scrollHint: 'DESLIZA PARA VER MÁS',
+    },
+    video: {
+      tag: 'Cinemática',
+      title: 'Nuestros recuerdos',
+      subtitle: 'Una pequeña historia hecha de momentos que siempre llevaremos con nosotros.',
+      preparing: 'Vídeo en preparación',
+      playHint: 'Pulsa para reproducir',
+      playAria: 'Reproducir vídeo de recuerdos',
+      pauseAria: 'Pausar vídeo',
+      soundOnAria: 'Activar sonido',
+      soundOffAria: 'Silenciar',
+    },
+    gallery: {
+      tag: 'Álbum familiar',
+      title: 'Momentos que guardamos',
+      subtitle: 'Un espacio reservado para revivir cientos de instantes especiales capturados a lo largo de los años.',
+      cardTitle: 'Galería de recuerdos en preparación',
+      cardText: 'Muy pronto podrás explorar todas las fotografías familiares organizadas con una experiencia interactiva fluida y cuidada al detalle.',
+      chipCount: '109 Recuerdos fotográficos',
+      chipQuality: 'Optimizado en alta calidad',
+      swipeHint: 'Desliza con el dedo para cambiar de foto',
+      viewAll: 'Ver todas las fotos',
+      allPhotos: 'Todas las fotografías',
+      photoOf: 'Foto',
+    },
+    timeline: {
+      tag: 'Cronología',
+      title: 'Una vida de momentos',
+      subtitle: 'De los primeros pasos hasta hoy: las etapas que han marcado nuestra historia.',
+      events: [
+        {
+          id: 'milestone-1',
+          yearOrDate: 'Los comienzos · Etapa militar',
+          title: 'Honor, disciplina y juventud',
+          description:
+            'El punto de partida de toda una vida de esfuerzo y rectitud. Tu etapa de servicio militar marcó la fuerza y el carácter que siempre nos has transmitido.',
+          tag: 'Orígenes',
+        },
+        {
+          id: 'milestone-2',
+          yearOrDate: '2016 · Eid en Palma, España',
+          title: 'Toda la familia reunida al llegar',
+          description:
+            'Nuestro primer gran Eid en Palma de Mallorca. La ilusión de empezar una nueva etapa juntos en España, celebrando en familia.',
+          tag: 'Eid Mubarak',
+        },
+        {
+          id: 'milestone-3',
+          yearOrDate: 'Peregrinación · Umrah',
+          title: 'Visitando la casa de Allah juntos',
+          description:
+            'Un viaje sagrado e inolvidable de fe y gratitud, alzando vuestras manos en oración (dua) lado a lado.',
+          tag: 'Umrah',
+        },
+        {
+          id: 'milestone-4',
+          yearOrDate: '2026 · Celebrando la vida',
+          title: 'Amor, sonrisas y gratitud',
+          description:
+            'Seguimos celebrando cada año a vuestro lado, rodeados de familia, abrazos y la suerte inmensa de teneros.',
+          tag: 'Presente',
+        },
+      ],
+    },
+    letter: {
+      tag: 'Dedicatoria',
+      title: 'Una carta para vosotros',
+      subtitle: 'Palabras sinceras desde el corazón',
+      openPrompt: 'Toca para abrir la carta',
+      closePrompt: 'Plegar carta',
+      forDad: 'Para papá y mamá',
+      salutation: 'Queridos papá y mamá,',
+      paragraphs: [
+        'Si estáis leyendo esto mientras disfrutáis de vuestro café o té con esta taza, queremos que recordéis cada día lo profundamente importantes que sois para nosotros.',
+        'Gracias por vuestro ejemplo de trabajo y sacrificio, por vuestra paciencia infinita, por vuestros consejos en los momentos clave y por hacernos reír incluso en los días difíciles.',
+        'Esta página web reúne solo un pequeño destello de todo lo vivido, pero lo que guardamos en el corazón es infinito. Gracias por ser nuestro pilar, nuestro refugio y nuestro mayor orgullo.',
+      ],
+      closing: 'Con todo nuestro amor y profunda admiración,',
+      signature: 'Tus 4 hijos: tus tres hijas y tu hijo Musa',
+      dateOrPlace: 'Para siempre en el corazón',
+    },
+    closing: {
+      title: 'Gracias por todos los recuerdos.',
+      finalWords: 'Os queremos, papá y mamá.',
+      family: 'SIEMPRE JUNTOS',
+      madeBy: 'Hecho por Musa con amor',
+    },
+  },
+
+  en: {
+    hero: {
+      badge: 'A GIFT FROM THE HEART',
+      title: 'For Dad & Mom',
+      subtitle: 'A heartfelt tribute to everything you are and the home you built for our family.',
+      cta: 'GALLERY',
+      scrollHint: 'SCROLL TO EXPLORE',
+    },
+    video: {
+      tag: 'Cinematic Story',
+      title: 'Our Cherished Memories',
+      subtitle: 'A timeless story woven from precious moments we carry in our hearts.',
+      preparing: 'Video in preparation',
+      playHint: 'Tap to play video',
+      playAria: 'Play memory video',
+      pauseAria: 'Pause video',
+      soundOnAria: 'Unmute audio',
+      soundOffAria: 'Mute audio',
+    },
+    gallery: {
+      tag: 'Family Album',
+      title: 'Moments We Hold Dear',
+      subtitle: 'A dedicated sanctuary to relive hundreds of special memories captured over the years.',
+      cardTitle: 'Memory gallery in preparation',
+      cardText: 'Very soon you will be able to browse all our family photographs through an elegant and fluid interactive experience.',
+      chipCount: '109 Cherished Photos',
+      chipQuality: 'High-definition optimized',
+      swipeHint: 'Swipe horizontally to explore photos',
+      viewAll: 'View all photos',
+      allPhotos: 'All Photographs',
+      photoOf: 'Photo',
+    },
+    timeline: {
+      tag: 'Timeline',
+      title: 'A Lifetime of Moments',
+      subtitle: 'From the earliest days to today: the chapters that shaped our family story.',
+      events: [
+        {
+          id: 'milestone-1',
+          yearOrDate: 'The Beginnings · Military Service',
+          title: 'Honor, Discipline & Youth',
+          description:
+            'The starting point of a lifetime of dedication and integrity. Those years in uniform forged the strength and example you passed on to us.',
+          tag: 'Origins',
+        },
+        {
+          id: 'milestone-2',
+          yearOrDate: '2016 · Eid in Palma, Spain',
+          title: 'The Whole Family Reunited',
+          description:
+            'An unforgettable Eid celebration in Palma de Mallorca after arriving in Spain, starting a new chapter together as one united family.',
+          tag: 'Eid Mubarak',
+        },
+        {
+          id: 'milestone-3',
+          yearOrDate: 'Sacred Pilgrimage · Umrah',
+          title: 'Visiting the House of Allah Together',
+          description:
+            'An unforgettable spiritual journey of faith and gratitude, raising your hands in prayer (dua) side by side.',
+          tag: 'Umrah',
+        },
+        {
+          id: 'milestone-4',
+          yearOrDate: '2026 · Celebrating Life',
+          title: 'Love, Smiles & Gratitude',
+          description:
+            'Still celebrating every year by your side, surrounded by family, warm embraces, and the blessing of having both of you.',
+          tag: 'Present',
+        },
+      ],
+    },
+    letter: {
+      tag: 'Dedication',
+      title: 'A Letter for Both of You',
+      subtitle: 'Heartfelt words from the depth of our hearts',
+      openPrompt: 'Tap to open the letter',
+      closePrompt: 'Fold letter',
+      forDad: 'For Dad & Mom',
+      salutation: 'Dearest Dad and Mom,',
+      paragraphs: [
+        'If you are reading this while enjoying your morning cup with this special mug, we want you to always remember how deeply meaningful and irreplaceable you both are to all of us.',
+        'Thank you for your tireless example of hard work, your endless patience, your wise counsel in crucial times, and for always bringing warmth and joy into our home even on difficult days.',
+        'This website captures only a small glimpse of everything we have shared, but what lives in our hearts is boundless. Thank you for being our anchor, our safe haven, and our greatest pride.',
+      ],
+      closing: 'With all our love and deepest admiration,',
+      signature: 'Your 4 children: your three daughters and your son Musa',
+      dateOrPlace: 'Forever and always',
+    },
+    closing: {
+      title: 'Thank you for every beautiful memory.',
+      finalWords: 'We love you, Dad & Mom.',
+      family: 'ALWAYS TOGETHER',
+      madeBy: 'Made with love by Musa',
+    },
+  },
+
+  bn: {
+    hero: {
+      badge: 'হৃদয় নিংড়ানো এক ভালোবাসার উপহার',
+      title: 'বাবা ও মায়ের জন্য',
+      subtitle: 'আমাদের জীবনে তোমাদের অসীম অবদান ও ভালোবাসার প্রতি এক ছোট্ট স্মৃতিময় শ্রদ্ধাঞ্জলি।',
+      cta: 'গ্যালারি',
+      scrollHint: 'আরও দেখতে নিচে স্ক্রোল করুন',
+    },
+    video: {
+      tag: 'সিনেমাটিক স্মৃতি',
+      title: 'আমাদের অমলিন স্মৃতিকথা',
+      subtitle: 'জীবনের প্রতিটি স্মরণীয় অধ্যায়ের এক সুন্দর মেলবন্ধন, যা আমাদের হৃদয়ে চিরকাল অমলিন থাকবে।',
+      preparing: 'ভিডিও প্রস্তুত হচ্ছে',
+      playHint: 'ভিডিও দেখতে চাপুন',
+      playAria: 'স্মৃতির ভিডিও চালু করুন',
+      pauseAria: 'ভিডিও থামান',
+      soundOnAria: 'শব্দ চালু করুন',
+      soundOffAria: 'শব্দ বন্ধ করুন',
+    },
+    gallery: {
+      tag: 'পারিবারিক অ্যালবাম',
+      title: 'হৃদয়ে গাঁথা স্মরণীয় মুহূর্ত',
+      subtitle: 'বছরের পর বছর ধরে পরিবারের শত শত অমূল্য স্মৃতি ও আনন্দঘন মুহূর্তের এক বিশেষ সংকলন।',
+      cardTitle: 'স্মৃতির অ্যালবাম প্রস্তুত হচ্ছে',
+      cardText: 'খুব শীঘ্রই এখানে আমাদের সকল পারিবারিক ছবি এক চমৎকার ইন্টারঅ্যাক্টিভ অভিজ্ঞতায় দেখতে পাবেন।',
+      chipCount: '১০৯টি স্মৃতিময় ছবি',
+      chipQuality: 'উচ্চ মানের আলোকচিত্র',
+      swipeHint: 'ছবি পরিবর্তন করতে আঙুল দিয়ে ডানে-বামে টানুন',
+      viewAll: 'সকল ছবি দেখুন',
+      allPhotos: 'সকল আলোকচিত্র',
+      photoOf: 'ছবি',
+    },
+    timeline: {
+      tag: 'জীবনের গৌরবময় পথচলা',
+      title: 'স্মৃতি ও অর্জনে ঘেরা এক জীবন',
+      subtitle: 'শুরু থেকে আজ পর্যন্ত—আমাদের পরিবারের গল্প গড়ে ওঠার চারটি বিশেষ অধ্যায়।',
+      events: [
+        {
+          id: 'milestone-1',
+          yearOrDate: 'শুরুর দিন · সামরিক জীবন',
+          title: 'শৃঙ্খলা, সাহস ও তারুণ্যের গৌরব',
+          description:
+            'পরিশ্রম ও সততার দীর্ঘ পথচলার সূচনা। সামরিক বাহিনীতে কাটানো দিনগুলো তোমার দৃঢ় চরিত্র ও আদর্শের ভিত্তি গড়ে দিয়েছিল।',
+          tag: 'শুরু',
+        },
+        {
+          id: 'milestone-2',
+          yearOrDate: '২০১৬ · পালমায় ঈদ, স্পেন',
+          title: 'স্পেনে আসার পর পুরো পরিবার একসাথে',
+          description:
+            'পালমা দে মায়োর্কায় আমাদের ঈদ উদযাপন—স্পেনে নতুন জীবনের শুরুতে পরিবারের সবাই মিলে কাটানো অনাবিল আনন্দের দিন।',
+          tag: 'ঈদ মোবারক',
+        },
+        {
+          id: 'milestone-3',
+          yearOrDate: 'পবিত্র সফর · উমরাহ',
+          title: 'একসাথে আল্লাহর ঘরে দোয়া ও সফর',
+          description:
+            'বিশ্বাস ও কৃতজ্ঞতায় ভরা এক পবিত্র ও স্মরণীয় যাত্রা, যেখানে পাশাপাশি দাঁড়িয়ে আল্লাহর দরবারে হাত তুলেছিলে তোমরা দুজন।',
+          tag: 'উমরাহ',
+        },
+        {
+          id: 'milestone-4',
+          yearOrDate: '২০২৬ · জীবনের উদযাপন',
+          title: 'ভালোবাসা, হাসি ও কৃতজ্ঞতা',
+          description:
+            'আজও পরিবারের সবাইকে নিয়ে তোমাদের পাশে বসে প্রতিটি বিশেষ দিন উদযাপন করার সৌভাগ্য ও অফুরন্ত আনন্দ।',
+          tag: 'বর্তমান',
+        },
+      ],
+    },
+    letter: {
+      tag: 'হৃদয়ের চিঠি',
+      title: 'তোমাদের দুজনের জন্য বার্তা',
+      subtitle: 'হৃদয়ের গভীর থেকে ভালোবাসার কয়েকটি কথা',
+      openPrompt: 'চিঠিটি পড়তে আলতো করে স্পর্শ করুন',
+      closePrompt: 'চিঠি বন্ধ করুন',
+      forDad: 'শ্রদ্ধেয় বাবা ও মায়ের উদ্দেশ্যে',
+      salutation: 'পরম শ্রদ্ধেয় ও প্রিয় বাবা ও মা,',
+      paragraphs: [
+        'এই বিশেষ মগে এক কাপ গরম চা বা কফি উপভোগ করার সময় আমরা চাই তোমরা প্রতিটি মুহূর্তে অনুভব করো যে তোমরা আমাদের পুরো পরিবারের জন্য কতটা অমূল্য ও প্রিয়।',
+        'তোমাদের অক্লান্ত পরিশ্রমের উদাহরণ, অফুরন্ত ধৈর্য, জীবনের প্রতিটি গুরুত্বপূর্ণ মুহূর্তে দেওয়া সঠিক দিকনির্দেশনা এবং কঠিন দিনগুলোতেও মুখে হাসি ধরে রাখার শক্তির জন্য তোমাদের জানাই অন্তরের গভীর থেকে কৃতজ্ঞতা।',
+        'এই ওয়েবসাইটে আমাদের কাটানো জীবনের মাত্র কয়েকটি মুহূর্ত বন্দি রয়েছে, কিন্তু তোমাদের জন্য আমাদের হৃদয়ে যে ভালোবাসা, শ্রদ্ধা ও দোয়া রয়েছে তা অনন্ত ও সীমাহীন। তোমরাই আমাদের আশ্রয়, আমাদের শক্তি ও সবচেয়ে বড় গর্ব।',
+      ],
+      closing: 'অসীম শ্রদ্ধা ও গভীর ভালোবাসাসহ,',
+      signature: 'তোমাদের চার সন্তান: তোমাদের তিন কন্যা ও একমাত্র পুত্র মুসা',
+      dateOrPlace: 'চিরকালের জন্য',
+    },
+    closing: {
+      title: 'সকল সুন্দর স্মৃতির জন্য অশেষ ধন্যবাদ।',
+      finalWords: 'বাবা ও মা, আমরা তোমাদের অনেক ভালোবাসি।',
+      family: 'চিরকাল একসাথে',
+      madeBy: 'মুসা কর্তৃক পরম ভালোবাসায় তৈরি',
+    },
+  },
+};
