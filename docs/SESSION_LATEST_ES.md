@@ -63,10 +63,17 @@
 
 ---
 
-## 4. Qué queda pendiente
-- Doble confirmación del usuario para proceder al merge y despliegue a producción en Cloudflare.
+## 4. Mini-merges y Producción
+- **Mini-merge completo a `main`**: Ejecutado con éxito vía `scripts/mini-merge.sh --all --confirmed --push` (`commit: e9faf87`).
+- **Push a producción**: Subido a `origin/main` (despliegue automático en Cloudflare Pages activado) y sincronizado en `origin/dev`.
+- **Registro**: Anotado en `.musa/merges.log`.
 
 ---
 
-## 5. Qué se recomienda hacer en la próxima sesión
+## 5. Qué queda pendiente
+- Ninguna tarea crítica pendiente para el homenaje principal. La web ya está desplegándose en producción.
+
+---
+
+## 6. Qué se recomienda hacer en la próxima sesión
 - Si se desea en el futuro, conectar los 3 vídeos optimizados adicionales (`video-001..003.mp4`) en un carrusel cinemático o selector de episodios dentro de `VideoSection`.
