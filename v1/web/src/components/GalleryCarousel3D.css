@@ -58,58 +58,7 @@
   cursor: grabbing;
 }
 
-<<<<<<< HEAD:web/src/components/GalleryCarousel3D.css
-@media (min-width: 768px) {
-  .carousel-3d-stage {
-    height: 420px;
-    perspective: 1400px;
-    -webkit-perspective: 1400px;
-  }
-}
-
-/* The spinner is the rotating cylinder that holds all visible cards */
-.carousel-3d-spinner {
-  position: absolute;
-  width: 210px;
-  height: 290px;
-  transform-style: preserve-3d;
-  -webkit-transform-style: preserve-3d;
-  transition: transform 0.85s var(--ease-organic);
-  will-change: transform;
-  margin: 0;
-  padding: 0;
-}
-
-@media (min-width: 768px) {
-  .carousel-3d-spinner {
-    width: 220px;
-    height: 300px;
-  }
-}
-
-/* Each card on the cylinder */
-.carousel-3d-item {
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  cursor: pointer;
-  backface-visibility: hidden;
-  -webkit-backface-visibility: hidden;
-  transform: translateZ(0);
-  -webkit-transform: translateZ(0);
-  transition: opacity 0.3s ease;
-}
-
-/* Photo frame inside each card — provides strict clipping boundary */
-.carousel-photo-frame {
-=======
 .fan-ring-perspective {
->>>>>>> dev:v1/web/src/components/GalleryCarousel3D.css
   position: relative;
   width: 100%;
   height: 100%;
@@ -136,17 +85,11 @@
   overflow: hidden;
   border: 1px solid rgba(212, 175, 55, 0.35);
   background: var(--bg-card);
-<<<<<<< HEAD:web/src/components/GalleryCarousel3D.css
-  border: 2px solid rgba(212, 175, 55, 0.35);
-  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.6), 0 0 15px rgba(212, 175, 55, 0.1);
-  transition: transform var(--transition-fast), border-color var(--transition-fast), box-shadow var(--transition-fast);
-=======
   box-shadow: 0 8px 22px rgba(0, 0, 0, 0.55);
   transform-style: preserve-3d;
   -webkit-transform-style: preserve-3d;
   pointer-events: auto;
   cursor: pointer;
->>>>>>> dev:v1/web/src/components/GalleryCarousel3D.css
 }
 
 .fan-ring-thumb.is-current {

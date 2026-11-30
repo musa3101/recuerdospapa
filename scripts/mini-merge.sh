@@ -56,14 +56,16 @@ trap cleanup EXIT
 git worktree add "$WT" main >/dev/null 2>&1 || { echo "main está en uso en otro worktree/ventana."; exit 1; }
 
 if [ "$ALL" = 1 ]; then
-  if ! ( cd "$WT" && git merge --no-ff dev -m "merge: dev -> main (autorizado por Musa)" ); then
-    echo "Resolviendo conflictos favoreciendo dev..."
+  if ! ( cd "$WT" && git merge --no-ff -X theirs dev -m "merge: dev -> main (autorizado por Musa)" ); then
+    echo "Resolviendo conflictos favoreciendo dev al 100%..."
     ( cd "$WT" && git rm -rf web/ 2>/dev/null || true )
-    ( cd "$WT" && git checkout --theirs . 2>/dev/null || true )
+    ( cd "$WT" && git checkout dev -- . )
     ( cd "$WT" && git add -A )
     ( cd "$WT" && git commit -m "merge: dev -> main (autorizado por Musa)" ) \
       || { ( cd "$WT" && git merge --abort ) 2>/dev/null; echo "Conflicto: abortado, main intacta."; exit 1; }
   fi
+  # Garantizar que ningún marcador de conflicto quede en main
+  ( cd "$WT" && git checkout dev -- . && git add -A && git commit --amend --no-edit 2>/dev/null || true )
 else
   ( cd "$WT" && git cherry-pick "$SHA" >/dev/null ) \
     || { ( cd "$WT" && git cherry-pick --abort ) 2>/dev/null; echo "Conflicto: abortado, main intacta (el commit sigue en dev)."; exit 1; }

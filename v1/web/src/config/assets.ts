@@ -671,12 +671,6 @@ export const ASSETS: AssetsConfig = {
   },
 };
 
-<<<<<<< HEAD:web/src/config/assets.ts
-/**
- * Helper to resolve the correct URL whether using local files, GitHub Pages, or Cloudflare R2
- */
-=======
->>>>>>> dev:v1/web/src/config/assets.ts
 export function resolveAssetUrl(pathOrKey: string): string {
   if (!pathOrKey) return "";
   if (pathOrKey.startsWith("http://") || pathOrKey.startsWith("https://")) {
@@ -686,10 +680,7 @@ export function resolveAssetUrl(pathOrKey: string): string {
     const cleanKey = pathOrKey.replace(/^\/+/, "").replace(/^assets\//, "");
     return `${ASSETS.r2BaseUrl.replace(/\/+$/, "")}/${cleanKey}`;
   }
-  const rawBase = (import.meta as any).env?.BASE_URL || '/';
-  const base = rawBase.endsWith('/') ? rawBase.slice(0, -1) : rawBase;
-  const cleanPath = pathOrKey.startsWith('/') ? pathOrKey : `/${pathOrKey}`;
-  return base ? `${base}${cleanPath}` : cleanPath;
+  return pathOrKey;
 }
 
 export function resolveThumbUrl(pathOrKey: string): string {
