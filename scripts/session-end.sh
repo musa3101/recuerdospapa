@@ -10,6 +10,11 @@ echo; echo "== Mini-merges de esta sesión =="
 
 sed -i.bak 's/"session": "open"/"session": "closed"/' .musa/session.json && rm -f .musa/session.json.bak
 mkdir -p docs
+
+if git remote 2>/dev/null | grep -q "^gitlab$"; then
+  echo; echo "== Sincronizando respaldo privado en GitLab =="
+  git push gitlab dev 2>/dev/null && echo "Respaldo en GitLab (dev) actualizado con éxito." || echo "Aviso: no se pudo sincronizar dev con GitLab."
+fi
 echo
 echo "Sesión CERRADA. Ahora actualiza docs/SESSION_LATEST_ES.md y docs/ROADMAP.md"
 echo "(incluye los mini-merges de arriba, lo pendiente y la recomendación para la próxima sesión)."
