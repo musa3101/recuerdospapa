@@ -11,6 +11,8 @@ export interface AssetsConfig {
   localBaseUrl: string;
 
   hero: {
+    video: string;
+    videoPoster: string;
     images: string[];
     image: string;
     alt: string;
@@ -52,6 +54,8 @@ export const ASSETS: AssetsConfig = {
   localBaseUrl: "",
 
   hero: {
+    video: "/assets/video/hero-video.mp4",
+    videoPoster: "/assets/images/hero/hero-video-poster.webp",
     images: [
       "/assets/images/hero/hero-1.webp",
       "/assets/images/hero/hero-2.webp",

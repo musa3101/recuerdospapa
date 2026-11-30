@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useRef } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { ASSETS, resolveAssetUrl } from '../config/assets';
 import { useLanguage } from '../i18n/LanguageContext';
 import './Hero.css';
@@ -9,40 +9,143 @@ interface HeroProps {
 
 export const Hero: React.FC<HeroProps> = ({ onStartClick }) => {
   const { t } = useLanguage();
-  const [currentImageIndex, setCurrentImageIndex] = useState(0);
-  const heroRef = useRef<HTMLElement>(null);
-  const isVisibleRef = useRef<boolean>(true);
+  const mainVideoRef = useRef<HTMLVideoElement>(null);
+  const ambientVideoRef = useRef<HTMLVideoElement>(null);
+  const [isWideViewport, setIsWideViewport] = useState<boolean>(() =>
+    typeof window !== 'undefined' ? window.innerWidth >= 601 : false
+  );
 
-  const heroImages = (ASSETS.hero.images && ASSETS.hero.images.length > 0)
-    ? ASSETS.hero.images
-    : [ASSETS.hero.image];
+  const videoUrl = resolveAssetUrl(ASSETS.hero.video);
+  const posterUrl = resolveAssetUrl(ASSETS.hero.videoPoster);
 
-  // Pause slideshow when hero is scrolled out of viewport or tab is hidden
+  // Track tablet/iPad/desktop viewports to enable ambient lateral expansion only when needed
   useEffect(() => {
-    if (heroImages.length <= 1) return;
+    const mq = window.matchMedia('(min-width: 601px)');
+    const updateMatch = () => setIsWideViewport(mq.matches);
+    updateMatch();
 
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        isVisibleRef.current = entry.isIntersecting;
-      },
-      { threshold: 0.1 }
-    );
+    if (mq.addEventListener) {
+      mq.addEventListener('change', updateMatch);
+      return () => mq.removeEventListener('change', updateMatch);
+    }
+    mq.addListener(updateMatch);
+    return () => mq.removeListener(updateMatch);
+  }, []);
 
-    if (heroRef.current) {
-      observer.observe(heroRef.current);
+  // Guarantee unstoppable autoplay & infinite loop across iOS Safari, iPadOS, Android & Desktop
+  useEffect(() => {
+    const mainVideo = mainVideoRef.current;
+    const ambientVideo = ambientVideoRef.current;
+    const videos = [mainVideo, ambientVideo].filter(Boolean) as HTMLVideoElement[];
+
+    if (videos.length === 0) return;
+
+    const configureVideo = (v: HTMLVideoElement) => {
+      v.muted = true;
+      v.defaultMuted = true;
+      v.loop = true;
+      v.playsInline = true;
+      v.setAttribute('muted', '');
+      v.setAttribute('playsinline', '');
+      v.setAttribute('webkit-playsinline', 'true');
+    };
+
+    const forcePlay = (v: HTMLVideoElement) => {
+      configureVideo(v);
+      if (v.paused || v.ended) {
+        if (v.ended) {
+          v.currentTime = 0;
+        }
+        const playPromise = v.play();
+        if (playPromise !== undefined) {
+          playPromise.catch(() => {
+            // Will retry on next readiness event or first user gesture
+          });
+        }
+      }
+    };
+
+    const playAll = () => {
+      videos.forEach(forcePlay);
+    };
+
+    videos.forEach(configureVideo);
+    playAll();
+
+    // Sync ambient blurred backdrop with main video if drift > 0.35s
+    const syncAmbient = () => {
+      if (mainVideo && ambientVideo && !mainVideo.paused) {
+        const diff = Math.abs(mainVideo.currentTime - ambientVideo.currentTime);
+        if (diff > 0.35) {
+          ambientVideo.currentTime = mainVideo.currentTime;
+        }
+      }
+    };
+
+    const handleEnded = (e: Event) => {
+      const v = e.currentTarget as HTMLVideoElement;
+      v.currentTime = 0;
+      forcePlay(v);
+    };
+
+    const handlePause = (e: Event) => {
+      if (!document.hidden) {
+        forcePlay(e.currentTarget as HTMLVideoElement);
+      }
+    };
+
+    const handleVisibility = () => {
+      if (!document.hidden) {
+        playAll();
+      }
+    };
+
+    videos.forEach((v) => {
+      v.addEventListener('loadeddata', playAll);
+      v.addEventListener('canplay', playAll);
+      v.addEventListener('ended', handleEnded);
+      v.addEventListener('pause', handlePause);
+      v.addEventListener('stalled', playAll);
+    });
+
+    if (mainVideo && ambientVideo) {
+      mainVideo.addEventListener('timeupdate', syncAmbient);
     }
 
-    const interval = setInterval(() => {
-      if (isVisibleRef.current && !document.hidden) {
-        setCurrentImageIndex((prev) => (prev + 1) % heroImages.length);
+    document.addEventListener('visibilitychange', handleVisibility);
+    window.addEventListener('focus', playAll);
+    window.addEventListener('touchstart', playAll, { passive: true });
+    window.addEventListener('click', playAll, { passive: true });
+
+    // Watchdog interval to ensure it never stalls silently
+    const watchdog = window.setInterval(() => {
+      if (!document.hidden) {
+        videos.forEach((v) => {
+          if (v.paused || v.ended) {
+            forcePlay(v);
+          }
+        });
       }
-    }, 4000);
+    }, 2000);
 
     return () => {
-      observer.disconnect();
-      clearInterval(interval);
+      window.clearInterval(watchdog);
+      videos.forEach((v) => {
+        v.removeEventListener('loadeddata', playAll);
+        v.removeEventListener('canplay', playAll);
+        v.removeEventListener('ended', handleEnded);
+        v.removeEventListener('pause', handlePause);
+        v.removeEventListener('stalled', playAll);
+      });
+      if (mainVideo && ambientVideo) {
+        mainVideo.removeEventListener('timeupdate', syncAmbient);
+      }
+      document.removeEventListener('visibilitychange', handleVisibility);
+      window.removeEventListener('focus', playAll);
+      window.removeEventListener('touchstart', playAll);
+      window.removeEventListener('click', playAll);
     };
-  }, [heroImages.length]);
+  }, [isWideViewport, videoUrl]);
 
   const handleScrollDown = () => {
     if (onStartClick) {
@@ -56,24 +159,39 @@ export const Hero: React.FC<HeroProps> = ({ onStartClick }) => {
   };
 
   return (
-    <header ref={heroRef} className="hero-container" role="banner">
-      {/* Background Slideshow with Gentle Ken Burns Zoom Transitions */}
-      <div className="hero-slideshow-container">
-        {heroImages.map((imgPath, index) => {
-          const isCurrent = index === currentImageIndex;
-          const imageUrl = resolveAssetUrl(imgPath);
-          const isEven = index % 2 === 0;
+    <header className="hero-container" role="banner">
+      {/* Continuous Autoplay Video Backdrop with Ambient Lateral Expansion for iPad/Desktop */}
+      <div className="hero-media-stage" aria-hidden="true">
+        {isWideViewport && (
+          <video
+            ref={ambientVideoRef}
+            className="hero-video-ambient"
+            src={videoUrl}
+            poster={posterUrl}
+            autoPlay
+            loop
+            muted
+            playsInline
+            preload="auto"
+            disablePictureInPicture
+          />
+        )}
 
-          return (
-            <div
-              key={imgPath}
-              className={`hero-slide ${isCurrent ? 'active' : ''} ${isEven ? 'zoom-in' : 'zoom-out'}`}
-              style={{ backgroundImage: `url(${imageUrl})` }}
-              role="img"
-              aria-label={ASSETS.hero.alt}
-            />
-          );
-        })}
+        <div className="hero-video-frame">
+          <video
+            ref={mainVideoRef}
+            className="hero-video-main"
+            src={videoUrl}
+            poster={posterUrl}
+            autoPlay
+            loop
+            muted
+            playsInline
+            preload="auto"
+            disablePictureInPicture
+          />
+        </div>
+
         {/* Gradients: Crystal clear on faces, atmospheric dark gradient at bottom */}
         <div className="hero-gradient-overlay" />
         <div className="hero-vignette" />
@@ -89,7 +207,7 @@ export const Hero: React.FC<HeroProps> = ({ onStartClick }) => {
           {t.hero.subtitle}
         </p>
 
-        {/* Uiverse.io Animated Conic Border Button Placed Further Down */}
+        {/* Bangladesh Flag Conic Border CTA Button */}
         <div className="hero-cta-wrapper animate-blur-reveal" style={{ animationDelay: '0.3s' }}>
           <button
             type="button"

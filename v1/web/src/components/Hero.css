@@ -5,61 +5,99 @@
   min-height: 100dvh;
   display: flex;
   flex-direction: column;
-  justify-content: flex-end; /* Align content at the bottom to give full priority to photos/faces */
+  justify-content: flex-end; /* Align content at the bottom to give full priority to faces */
   align-items: center;
   text-align: center;
   padding: calc(var(--sat) + var(--space-md)) var(--space-md) calc(var(--sab) + var(--space-xl));
   overflow: hidden;
+  background-color: #0d0b09;
 }
 
-/* Slideshow Container */
-.hero-slideshow-container {
+/* Video Media Stage */
+.hero-media-stage {
   position: absolute;
   inset: 0;
   overflow: hidden;
   z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: #0d0b09;
 }
 
-.hero-slide {
+/* Ambient Blurred Lateral Expansion (Visible on iPad / Tablet / Desktop) */
+.hero-video-ambient {
   position: absolute;
   inset: 0;
-  background-size: cover;
-  background-position: center 25%; /* Keeps faces centered in top-middle area */
-  transform-origin: center 25%;
-  opacity: 0;
-  transition: opacity 1.4s cubic-bezier(0.4, 0, 0.2, 1);
-  will-change: transform, opacity;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center center;
+  transform: scale(1.22) translateZ(0);
+  filter: blur(44px) saturate(1.25) brightness(0.62);
+  opacity: 0.92;
+  pointer-events: none;
+  z-index: 0;
+  will-change: transform;
 }
 
-.hero-slide.active {
-  opacity: 1;
+/* Main Sharp Video Container */
+.hero-video-frame {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1;
 }
 
-/* Gentle, Slow & Atmospheric Ken Burns Drift */
-@keyframes kenBurnsSlowZoomIn {
-  0% {
-    transform: scale(1);
+/* Mobile Default: Edge-to-edge vertical video */
+.hero-video-main {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 25%;
+  display: block;
+  pointer-events: none;
+}
+
+/* iPad / Tablet / Desktop: Preserve crisp 9:16 video centered with soft feathered lateral blend */
+@media (min-width: 601px) {
+  .hero-video-frame {
+    flex: 0 0 auto;
+    height: 100%;
+    width: min(100%, calc(100vh * 9 / 16));
+    width: min(100%, calc(100dvh * 9 / 16));
+    max-width: 100%;
+    aspect-ratio: 9 / 16;
+    /* Smooth lateral feathering so video melts organically into the blurred ambient sides */
+    -webkit-mask-image: linear-gradient(
+      to right,
+      transparent 0%,
+      rgba(0, 0, 0, 0.85) 8%,
+      #000 15%,
+      #000 85%,
+      rgba(0, 0, 0, 0.85) 92%,
+      transparent 100%
+    );
+    mask-image: linear-gradient(
+      to right,
+      transparent 0%,
+      rgba(0, 0, 0, 0.85) 8%,
+      #000 15%,
+      #000 85%,
+      rgba(0, 0, 0, 0.85) 92%,
+      transparent 100%
+    );
   }
-  100% {
-    transform: scale(1.06);
-  }
-}
 
-@keyframes kenBurnsSlowZoomOut {
-  0% {
-    transform: scale(1.06);
+  .hero-video-main {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center center;
   }
-  100% {
-    transform: scale(1);
-  }
-}
-
-.hero-slide.zoom-in.active {
-  animation: kenBurnsSlowZoomIn 7s cubic-bezier(0.25, 1, 0.5, 1) forwards;
-}
-
-.hero-slide.zoom-out.active {
-  animation: kenBurnsSlowZoomOut 7s cubic-bezier(0.25, 1, 0.5, 1) forwards;
 }
 
 /* Gradient Overlay: Transparent on faces (0% - 40%), deep gradient at bottom (60% - 100%) */
@@ -68,20 +106,22 @@
   inset: 0;
   background: linear-gradient(
     180deg,
-    rgba(17, 15, 13, 0.1) 0%,
-    rgba(17, 15, 13, 0.05) 30%,
-    rgba(17, 15, 13, 0.45) 60%,
-    rgba(17, 15, 13, 0.9) 82%,
+    rgba(17, 15, 13, 0.14) 0%,
+    rgba(17, 15, 13, 0.04) 32%,
+    rgba(17, 15, 13, 0.45) 62%,
+    rgba(17, 15, 13, 0.9) 84%,
     var(--bg-primary) 100%
   );
   z-index: 2;
+  pointer-events: none;
 }
 
 .hero-vignette {
   position: absolute;
   inset: 0;
-  box-shadow: inset 0 0 100px rgba(0, 0, 0, 0.6);
+  box-shadow: inset 0 0 110px rgba(0, 0, 0, 0.62);
   z-index: 2;
+  pointer-events: none;
 }
 
 /* Hero Content Positioned at Bottom */
@@ -96,7 +136,7 @@
   margin-top: auto;
 }
 
-/* Luxury Editorial Typography for "Para papá y mamá" (compact for hero video) */
+/* Luxury Editorial Typography for "Para papá y mamá" */
 .hero-title {
   font-family: var(--font-display);
   font-size: clamp(2.15rem, 8.2vw, 3.85rem);
@@ -234,10 +274,6 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .hero-slide {
-    animation: none !important;
-    transition: opacity 0.5s ease !important;
-  }
   .uiverse-conic-btn::after {
     animation: none !important;
   }
