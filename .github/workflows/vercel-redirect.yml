@@ -1,0 +1,26 @@
+name: Deploy Vercel Redirect to Cloudflare
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - 'vercel-redirect/**'
+      - 'vercel.json'
+      - '.github/workflows/vercel-redirect.yml'
+  workflow_dispatch:
+
+jobs:
+  deploy-redirect:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Deploy permanent redirect to Vercel Production
+        run: |
+          cd vercel-redirect
+          npx vercel --prod --token="${{ secrets.VERCEL_TOKEN }}" --yes
+        env:
+          VERCEL_ORG_ID: ${{ secrets.VERCEL_ORG_ID }}
+          VERCEL_PROJECT_ID: ${{ secrets.VERCEL_PROJECT_ID }}
