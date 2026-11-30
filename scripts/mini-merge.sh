@@ -69,7 +69,14 @@ else
     || { ( cd "$WT" && git cherry-pick --abort ) 2>/dev/null; echo "Conflicto: abortado, main intacta (el commit sigue en dev)."; exit 1; }
 fi
 
-if [ "$PUSH" = 1 ]; then ( cd "$WT" && git push origin main ); fi
+if [ "$PUSH" = 1 ]; then
+  ( cd "$WT" && git push origin main )
+  if git remote | grep -q "^gitlab$"; then
+    echo "Subiendo respaldo a GitLab (main y dev)..."
+    ( cd "$WT" && { git push gitlab main 2>/dev/null || git push --force gitlab main 2>/dev/null || true; } )
+    git push gitlab dev 2>/dev/null || true
+  fi
+fi
 
 mkdir -p .musa
 echo "$(date +%Y-%m-%dT%H:%M:%S) | ${MSG:-merge completo} | ${FILES[*]:-all} | push=$PUSH" >> .musa/merges.log
