@@ -5,7 +5,7 @@ on:
     branches:
       - main
     paths:
-      - 'vercel-redirect/**'
+      - 'web/**'
       - 'vercel.json'
       - '.github/workflows/vercel-redirect.yml'
   workflow_dispatch:
@@ -19,7 +19,7 @@ jobs:
 
       - name: Deploy permanent redirect to Vercel Production
         run: |
-          cd vercel-redirect
+          cd web
           npx vercel --prod --token="${{ secrets.VERCEL_TOKEN }}" --yes
         env:
           VERCEL_ORG_ID: ${{ secrets.VERCEL_ORG_ID }}
